@@ -1,0 +1,6 @@
+# Стиль экспорта «реферат» — подключается макросом «Export: DOC» (docx-style-begin)
+# поверх pandoc-defaults.yaml хранилища. Собрано obsidian-kit из src/pandoc — не править.
+reference-doc: ${.}/reference-referat.docx
+filters:
+  - ${.}/docx-captions.lua
+  - ${.}/docx-titlepage.lua

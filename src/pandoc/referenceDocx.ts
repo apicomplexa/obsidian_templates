@@ -1,4 +1,4 @@
-// Берёт штатный reference.docx pandoc и переписывает в нём стили, тему, параметры страницы и колонтитулы.
+// Берёт штатный reference.docx pandoc (или уже собранный reference-<id>.docx) и переписывает в нём стили, тему, параметры страницы и колонтитулы.
 
 import { strFromU8, strToU8, unzipSync, zipSync, type Zippable } from "fflate";
 import type { DocxConfig } from "./ooxml";
@@ -91,20 +91,25 @@ export const buildReferenceDocx = (base: Uint8Array, cfg: DocxConfig): Uint8Arra
     "word/settings.xml": (x) => patchSettings(x, cfg),
   };
   if (cfg.footer) {
+    // Проверки на повтор: базой может быть уже собранный reference-<id>.docx (экспорт с полями docx-*)
     patchers["word/_rels/document.xml.rels"] = (x) =>
-      x.replace(
-        "</Relationships>",
-        '<Relationship Id="rIdStyleFooter1" ' +
-          'Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" ' +
-          'Target="footer1.xml"/></Relationships>'
-      );
+      x.includes('Id="rIdStyleFooter1"')
+        ? x
+        : x.replace(
+            "</Relationships>",
+            '<Relationship Id="rIdStyleFooter1" ' +
+              'Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" ' +
+              'Target="footer1.xml"/></Relationships>'
+          );
     patchers["[Content_Types].xml"] = (x) =>
-      x.replace(
-        "</Types>",
-        '<Override PartName="/word/footer1.xml" ' +
-          'ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>' +
-          "</Types>"
-      );
+      x.includes('PartName="/word/footer1.xml"')
+        ? x
+        : x.replace(
+            "</Types>",
+            '<Override PartName="/word/footer1.xml" ' +
+              'ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>' +
+              "</Types>"
+          );
   }
 
   const out: Zippable = {};

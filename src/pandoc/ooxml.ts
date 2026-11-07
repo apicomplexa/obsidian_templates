@@ -163,6 +163,24 @@ export const tstyle = ({ borderColor, cellV, cellH, sz, headFill, headColor, lin
   );
 };
 
+/**
+ * Параметры, которые стиль принимает снаружи: базовые значения стиля (styles.ts) и поля
+ * frontmatter заметки (docx-font, docx-font-size, docx-line-spacing, docx-margins).
+ */
+export interface DocxOptions {
+  font?: string;
+  /** Кегль основного текста, pt. Заголовки и подписи считаются от него. */
+  size?: number;
+  /** Межстрочный интервал основного текста, множитель (1.5 = полуторный). */
+  line?: number;
+  /** Абзацный отступ первой строки, см. */
+  indent?: number;
+  /** Отбивка после абзаца основного текста, pt. */
+  after?: number;
+  /** Поля страницы, см. */
+  margins?: { top: number; right: number; bottom: number; left: number };
+}
+
 /** Оформление reference.docx одного стиля экспорта. */
 export interface DocxConfig {
   font: string;

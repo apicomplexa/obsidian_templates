@@ -3,3 +3,4 @@
 reference-doc: ${.}/reference-official.docx
 filters:
   - ${.}/docx-captions.lua
+  - ${.}/docx-titlepage.lua

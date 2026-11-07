@@ -2,7 +2,7 @@
 //
 //   src/dataviews/<name>/view.ts → dist/dataviews/<name>/view.js   (+ view.css)   для dv.view(".../<name>")
 //   src/quickadd/<name>.ts       → dist/quickadd/<name>.js                        пользовательские скрипты QuickAdd
-//   src/pandoc/build.ts          → dist/pandoc/{<style>.yaml, reference-<style>.docx}, docx-captions.lua
+//   src/pandoc/build.ts          → dist/pandoc/{<style>.yaml, reference-<style>.docx}, pandoc/*.lua
 
 import { build } from "esbuild";
 import fs from "node:fs";
@@ -79,7 +79,9 @@ async function buildPandoc() {
   const { buildPandocStyles } = await import(`${pathToFileURL(outfile).href}?t=${Date.now()}`);
   const outDir = path.join(DIST, "pandoc");
   fs.mkdirSync(outDir, { recursive: true });
-  fs.copyFileSync(path.join(ROOT, "pandoc", "docx-captions.lua"), path.join(outDir, "docx-captions.lua"));
+  for (const lua of fs.readdirSync(path.join(ROOT, "pandoc")).filter((f) => f.endsWith(".lua"))) {
+    fs.copyFileSync(path.join(ROOT, "pandoc", lua), path.join(outDir, lua));
+  }
   for (const id of buildPandocStyles(outDir)) console.log(`pandoc    ${id}`);
 }
 

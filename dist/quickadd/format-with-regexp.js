@@ -36,6 +36,8 @@ var findMarker = (content) => content.match(MARKER_RE)?.[1]?.trim();
 
 // src/quickadd/format-with-regexp.ts
 var REPLACEMENTS = [
+  // первым: чекбоксы плана внутри комментария не должны превратиться в текст
+  [/%%[\s\S]*?%%/gu, ""],
   [/\[!\$\][+-]?/gu, "➡️"],
   [/\[!def\][+-]?/gu, "➡️"],
   [/\[!note\][+-]?/gu, "🖋️"],
